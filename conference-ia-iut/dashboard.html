@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Conférence IA IUT Calais</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .dashboard-redirect {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        .dashboard-redirect h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .dashboard-redirect p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-redirect">
+        <h1>🔐 Dashboard Admin</h1>
+        <p>Redirection vers le tableau de bord de gestion...</p>
+        <div class="loader"></div>
+        <p style="font-size: 1rem; opacity: 0.7;">
+            Si vous n'êtes pas redirigé automatiquement :
+        </p>
+        <a href="../dashboard-membres/index.html" class="btn">
+            Accéder au Dashboard
+        </a>
+    </div>
+
+    <script>
+        // Vérifier que l'utilisateur est admin
+        async function checkAdminAccess() {
+            try {
+                const response = await fetch('backend/check_session.php');
+                const data = await response.json();
+                
+                if (data.logged_in && data.user.role === 'admin') {
+                    // Redirection automatique après 2 secondes
+                    setTimeout(() => {
+                        // ⚠️ MODIFIEZ CE CHEMIN SELON VOTRE INSTALLATION
+                        window.location.href = '../dashboard-membres/index.html';
+                    }, 2000);
+                } else {
+                    // Pas admin, rediriger vers l'accueil
+                    alert('Accès refusé : vous devez être administrateur');
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Erreur vérification admin:', error);
+                window.location.href = 'connexion.html';
+            }
+        }
+        
+        checkAdminAccess();
+    </script>
+</body>
+</html>

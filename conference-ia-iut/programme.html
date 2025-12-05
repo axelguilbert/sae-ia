@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Programme détaillé des Rencontres IA 2026 - 12 mars 2026 - IUT Calais">
+    <title>Programme | Rencontres IA 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Barre d'accessibilité -->
+    <div id="accessibility-bar" class="accessibility-bar hidden">
+        <div class="accessibility-content">
+            <h3>Outils d'accessibilité</h3>
+            <button onclick="adjustFontSize('increase')">🔍 Augmenter le texte</button>
+            <button onclick="adjustFontSize('decrease')">🔍 Diminuer le texte</button>
+            <button onclick="toggleGrayscale()">⬛ Niveaux de gris</button>
+            <button onclick="toggleHighContrast()">◐ Haut contraste</button>
+            <button onclick="toggleNegativeContrast()">👁 Contraste négatif</button>
+            <button onclick="toggleLightBackground()">💡 Arrière-plan clair</button>
+            <button onclick="toggleUnderlineLinks()">🔗 Liens soulignés</button>
+            <button onclick="toggleReadableFont()">A Police lisible</button>
+            <button onclick="resetAccessibility()">↺ Réinitialiser</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="images/logo-iut.png" alt="IUT Calais" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23009366%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2216%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EIUT%3C/text%3E%3C/svg%3E'">
+                        <div class="logo-text">
+                            <span class="logo-title">RENCONTRES IA 2026</span>
+                            <span class="logo-subtitle">Programme</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="header-actions">
+                    <button id="accessibility-btn" class="btn-icon" onclick="toggleAccessibility()" title="Accessibilité">♿</button>
+                    <button id="account-btn" class="btn-icon" onclick="toggleAccountMenu()" title="Mon compte">👤</button>
+                    <button id="menu-btn" class="btn-hamburger" onclick="toggleMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav id="main-menu" class="main-menu">
+            <div class="menu-content">
+                <div id="auth-section"></div>
+                <ul class="menu-links">
+                    <li><a href="index.html">🏠 Accueil</a></li>
+                    <li><a href="programme.html">📅 Programme</a></li>
+                    <li><a href="conferenciers.html">🎤 Conférenciers</a></li>
+                    <li><a href="infos-pratiques.html">ℹ️ Informations pratiques</a></li>
+                    <li><a href="inscription.html">📝 S'inscrire</a></li>
+                    <li id="dashboard-link" style="display: none;"><a href="dashboard.html">⚙️ Dashboard Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Programme -->
+    <section class="hero" style="min-height: 40vh;">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Programme de la matinée</h1>
+                <p class="hero-subtitle">Jeudi 12 mars 2026 | 9h00 - 12h00</p>
+                <p class="hero-info">Grand Amphi - IUT Calais</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programme détaillé -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="timeline" style="max-width: 1000px;">
+                
+                <!-- 08h30 - Accueil -->
+                <div class="timeline-item" style="border-left-color: var(--bleu-academique);">
+                    <div class="timeline-time">
+                        <strong>08h30</strong><br>
+                        <small style="color: var(--gris-texte);">30 min</small>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>☕ Accueil des participants</h3>
+                        <p>
+                            Arrivée et accueil des participants au hall principal de l'IUT.<br>
+                            Remise des badges et du programme de la matinée.<br>
+                            <strong>Café d'accueil offert.</strong>
+                        </p>
+                        <div style="background: var(--gris-clair); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                            <strong>📍 Lieu :</strong> Hall principal IUT Calais
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 09h00 - Ouverture -->
+                <div class="timeline-item" style="border-left-color: var(--bleu-institutionnel);">
+                    <div class="timeline-time">
+                        <strong>09h00</strong><br>
+                        <small style="color: var(--gris-texte);">15 min</small>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>🎤 Mot d'ouverture</h3>
+                        <p>
+                            Présentation de la journée par le <strong>Département Informatique de l'IUT</strong>.<br>
+                            Introduction aux enjeux de l'intelligence artificielle générative et prédictive.<br>
+                            Présentation des intervenants et du déroulé de la matinée.
+                        </p>
+                        <div style="background: var(--gris-clair); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                            <strong>🎙️ Intervenants :</strong> Équipe pédagogique IUT Calais<br>
+                            <strong>📍 Lieu :</strong> Grand Amphi
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 09h15 - Conférence 1 -->
+                <div class="timeline-item" style="border-left-color: var(--rouge-iut); background: rgba(230, 0, 0, 0.05);">
+                    <div class="timeline-time">
+                        <strong>09h15</strong><br>
+                        <small style="color: var(--gris-texte);">60 min</small>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>🤖 Conférence 1 : Intelligence Artificielle Générative</h3>
+                        <p>
+                            <strong>Thème :</strong> Les modèles génératifs et leur impact sur la création de contenu<br>
+                            <br>
+                            <strong>Au programme :</strong>
+                        </p>
+                        <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--gris-texte);">
+                            <li style="margin: 0.5rem 0;">Introduction aux modèles génératifs (GPT, DALL-E, Midjourney)</li>
+                            <li style="margin: 0.5rem 0;">Applications pratiques dans différents secteurs</li>
+                            <li style="margin: 0.5rem 0;">Enjeux éthiques et limites actuelles</li>
+                            <li style="margin: 0.5rem 0;">Perspectives d'avenir et opportunités professionnelles</li>
+                        </ul>
+                        <p>
+                            <strong>⏱️ Format :</strong><br>
+                            • 45 minutes de présentation<br>
+                            • 15 minutes de questions-réponses et échanges avec la salle
+                        </p>
+                        <div style="background: var(--gris-clair); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                            <strong>🎙️ Conférencière :</strong> Dr. Marie Dubois - OpenAI Research<br>
+                            <strong>📍 Lieu :</strong> Grand Amphi<br>
+                            <strong>🎯 Niveau :</strong> Accessible à tous
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10h15 - Pause -->
+                <div class="timeline-item" style="border-left-color: var(--bleu-academique);">
+                    <div class="timeline-time">
+                        <strong>10h15</strong><br>
+                        <small style="color: var(--gris-texte);">30 min</small>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>☕ Pause café</h3>
+                        <p>
+                            Moment d'échange et de networking autour d'un café.<br>
+                            Profitez de ce temps pour échanger avec les intervenants et les autres participants.<br>
+                            <strong>Café, thé et viennoiseries offerts.</strong>
+                        </p>
+                        <div style="background: var(--gris-clair); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                            <strong>📍 Lieu :</strong> Hall principal et espaces communs<br>
+                            <strong>💡 Conseil :</strong> Profitez-en pour poser vos questions aux conférenciers !
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10h45 - Conférence 2 -->
+                <div class="timeline-item" style="border-left-color: var(--rouge-iut); background: rgba(230, 0, 0, 0.05);">
+                    <div class="timeline-time">
+                        <strong>10h45</strong><br>
+                        <small style="color: var(--gris-texte);">60 min</small>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>📊 Conférence 2 : Intelligence Artificielle Prédictive</h3>
+                        <p>
+                            <strong>Thème :</strong> Les systèmes prédictifs et l'aide à la décision<br>
+                            <br>
+                            <strong>Au programme :</strong>
+                        </p>
+                        <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--gris-texte);">
+                            <li style="margin: 0.5rem 0;">Fondamentaux du Machine Learning et de l'IA prédictive</li>
+                            <li style="margin: 0.5rem 0;">Cas d'usage en entreprise : prévisions, optimisation, détection</li>
+                            <li style="margin: 0.5rem 0;">Méthodologie de mise en place d'un projet IA prédictive</li>
+                            <li style="margin: 0.5rem 0;">Retours d'expérience et bonnes pratiques</li>
+                        </ul>
+                        <p>
+                            <strong>⏱️ Format :</strong><br>
+                            • 45 minutes de présentation<br>
+                            • 15 minutes de questions-réponses et échanges avec la salle
+                        </p>
+                        <div style="background: var(--gris-clair); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                            <strong>🎙️ Conférencier :</strong> Prof. Thomas Lambert - LISIC, Université de Lille<br>
+                            <strong>📍 Lieu :</strong> Grand Amphi<br>
+                            <strong>🎯 Niveau :</strong> Accessible à tous, des bases techniques seront expliquées
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11h45 - Clôture -->
+                <div class="timeline-item" style="border-left-color: var(--bleu-institutionnel);">
+                    <div class="timeline-time">
+                        <strong>11h45</strong><br>
+                        <small style="color: var(--gris-texte);">15 min</small>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>🍹 Clôture et cocktail</h3>
+                        <p>
+                            Bilan de la matinée et perspectives pour l'avenir.<br>
+                            Remerciements aux intervenants, partenaires et participants.<br>
+                            <strong>Cocktail de clôture offert.</strong>
+                        </p>
+                        <div style="background: var(--gris-clair); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                            <strong>📍 Lieu :</strong> Hall principal<br>
+                            <strong>🎁 Bonus :</strong> Remise d'un certificat de participation numérique
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Informations complémentaires -->
+    <section class="section" style="background: var(--gris-clair);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Informations pratiques</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">⏰</div>
+                    <h3 class="info-card-title">Horaires</h3>
+                    <p class="info-card-text">
+                        Accueil : 08h30<br>
+                        Début : 09h00<br>
+                        Fin : 12h00<br>
+                        <strong>Durée totale : 3h30</strong>
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🎫</div>
+                    <h3 class="info-card-title">Inscription</h3>
+                    <p class="info-card-text">
+                        Gratuit<br>
+                        100 places maximum<br>
+                        <strong>Date limite :</strong><br>
+                        2 mars 2026 (J-10)
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🎒</div>
+                    <h3 class="info-card-title">À prévoir</h3>
+                    <p class="info-card-text">
+                        Badge d'accès fourni<br>
+                        Bloc-notes recommandé<br>
+                        Carte de visite<br>
+                        <small>Supports fournis en PDF</small>
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">📧</div>
+                    <h3 class="info-card-title">Contact</h3>
+                    <p class="info-card-text">
+                        Questions ?<br>
+                        contact@rencontres-ia.fr<br>
+                        03 21 19 06 00
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="background: var(--bleu-academique); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: var(--spacing-sm);">
+                Intéressé par le programme ?
+            </h2>
+            <p style="font-size: 1.125rem; margin-bottom: var(--spacing-md); opacity: 0.9;">
+                Inscrivez-vous dès maintenant pour réserver votre place
+            </p>
+            <a href="inscription.html" class="btn btn-primary btn-lg" style="background: white; color: var(--bleu-academique); border-color: white;">
+                S'inscrire gratuitement
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rencontres IA 2026</h3>
+                    <p>
+                        IUT du Littoral Côte d'Opale<br>
+                        Rue Ferdinand Buisson<br>
+                        62100 Calais, France
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="programme.html">Programme</a></li>
+                        <li><a href="conferenciers.html">Conférenciers</a></li>
+                        <li><a href="infos-pratiques.html">Infos pratiques</a></li>
+                        <li><a href="inscription.html">S'inscrire</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>
+                        Email: contact@rencontres-ia.fr<br>
+                        Tél: +33 (0)3 21 19 06 00<br>
+                        <a href="mentions-legales.html" style="text-decoration: underline; margin-top: 1rem; display: inline-block;">Mentions légales</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 IUT du Littoral Côte d'Opale - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/accessibility.js"></script>
+</body>
+</html>

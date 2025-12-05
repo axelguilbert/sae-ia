@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rencontres IA 2026 - Innovations Génératives et Prédictives - IUT Calais - 12 mars 2026">
+    <title>Rencontres IA 2026 | IUT du Littoral Côte d'Opale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Barre d'accessibilité -->
+    <div id="accessibility-bar" class="accessibility-bar hidden">
+        <div class="accessibility-content">
+            <h3>Outils d'accessibilité</h3>
+            <button onclick="adjustFontSize('increase')">🔍 Augmenter le texte</button>
+            <button onclick="adjustFontSize('decrease')">🔍 Diminuer le texte</button>
+            <button onclick="toggleGrayscale()">⬛ Niveaux de gris</button>
+            <button onclick="toggleHighContrast()">◐ Haut contraste</button>
+            <button onclick="toggleNegativeContrast()">👁 Contraste négatif</button>
+            <button onclick="toggleLightBackground()">💡 Arrière-plan clair</button>
+            <button onclick="toggleUnderlineLinks()">🔗 Liens soulignés</button>
+            <button onclick="toggleReadableFont()">A Police lisible</button>
+            <button onclick="resetAccessibility()">↺ Réinitialiser</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="images/logo-iut.png" alt="IUT Calais" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23009366%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2216%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EIUT%3C/text%3E%3C/svg%3E'">
+                        <div class="logo-text">
+                            <span class="logo-title">RENCONTRES IA 2026</span>
+                            <span class="logo-subtitle">IUT Littoral Côte d'Opale</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="header-actions">
+                    <button id="accessibility-btn" class="btn-icon" onclick="toggleAccessibility()" title="Accessibilité">♿</button>
+                    <button id="account-btn" class="btn-icon" onclick="toggleAccountMenu()" title="Mon compte">👤</button>
+                    <button id="menu-btn" class="btn-hamburger" onclick="toggleMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu hamburger -->
+        <nav id="main-menu" class="main-menu">
+            <div class="menu-content">
+                <div id="auth-section">
+                    <!-- Rempli dynamiquement par JS -->
+                </div>
+                <ul class="menu-links">
+                    <li><a href="index.html">🏠 Accueil</a></li>
+                    <li><a href="programme.html">📅 Programme</a></li>
+                    <li><a href="conferenciers.html">🎤 Conférenciers</a></li>
+                    <li><a href="infos-pratiques.html">ℹ️ Informations pratiques</a></li>
+                    <li><a href="inscription.html">📝 S'inscrire</a></li>
+                    <li id="dashboard-link" style="display: none;"><a href="dashboard.html">⚙️ Dashboard Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    RENCONTRES IA 2026<br>
+                    <span style="font-size: 0.8em; opacity: 0.9;">Innovations Génératives et Prédictives</span>
+                </h1>
+                <p class="hero-subtitle">IUT du Littoral Côte d'Opale - Calais</p>
+                <p class="hero-date">📅 Jeudi 12 mars 2026 | 9h00 - 12h00</p>
+                <p class="hero-info">
+                    📍 Grand Amphi - IUT Calais<br>
+                    👥 100 places - Entrée gratuite
+                </p>
+                <div class="hero-actions">
+                    <a href="inscription.html" class="btn btn-primary btn-lg">S'inscrire gratuitement</a>
+                    <a href="programme.html" class="btn btn-secondary btn-lg" style="border-color: white; color: white;">Voir le programme</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">À propos de l'événement</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <p class="lead">
+                    Un événement académique et professionnel autour de l'intelligence artificielle 
+                    générative et prédictive, destiné à sensibiliser et favoriser le partage d'expériences.
+                </p>
+                <p>
+                    Les <strong>Rencontres IA 2026</strong> rassemblent professionnels, chercheurs et 
+                    entreprises autour des dernières innovations en intelligence artificielle. Cette matinée 
+                    de conférences et d'échanges vous permettra de découvrir les applications concrètes de 
+                    l'IA générative et prédictive dans le monde professionnel.
+                </p>
+                <p>
+                    Que vous soyez expert ou simplement curieux, cet événement est l'occasion idéale pour :
+                </p>
+                <ul style="list-style: none; padding-left: 0; margin: var(--spacing-md) 0;">
+                    <li style="padding: 0.5rem 0;">✅ Découvrir les dernières avancées en IA</li>
+                    <li style="padding: 0.5rem 0;">✅ Échanger avec des professionnels du secteur</li>
+                    <li style="padding: 0.5rem 0;">✅ Identifier des opportunités de collaboration</li>
+                    <li style="padding: 0.5rem 0;">✅ Comprendre les enjeux de l'IA dans votre domaine</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informations clés -->
+    <section class="section" style="background: var(--gris-clair);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Informations essentielles</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">📅</div>
+                    <h3 class="info-card-title">Date</h3>
+                    <p class="info-card-text">
+                        <strong>Jeudi 12 mars 2026</strong><br>
+                        9h00 - 12h00<br>
+                        <small>Accueil dès 8h30</small>
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">📍</div>
+                    <h3 class="info-card-title">Lieu</h3>
+                    <p class="info-card-text">
+                        <strong>IUT Calais</strong><br>
+                        Grand Amphi<br>
+                        Rue Ferdinand Buisson<br>
+                        62100 Calais
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">👥</div>
+                    <h3 class="info-card-title">Participants</h3>
+                    <p class="info-card-text">
+                        <strong>100 places</strong><br>
+                        Inscription gratuite<br>
+                        mais obligatoire<br>
+                        <small>Réponse avant le 2 mars</small>
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🎯</div>
+                    <h3 class="info-card-title">Public</h3>
+                    <p class="info-card-text">
+                        Professionnels<br>
+                        Entreprises<br>
+                        Chercheurs<br>
+                        Étudiants
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programme rapide -->
+    <section class="section programme-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Programme de la matinée</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">08h30</div>
+                    <div class="timeline-content">
+                        <h3>☕ Accueil des participants</h3>
+                        <p>Accueil café et remise des badges</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">09h00</div>
+                    <div class="timeline-content">
+                        <h3>🎤 Mot d'ouverture</h3>
+                        <p>Présentation de la journée par le département Informatique</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="border-left-color: var(--bleu-institutionnel);">
+                    <div class="timeline-time">09h15</div>
+                    <div class="timeline-content">
+                        <h3>🤖 Conférence 1 : IA Générative</h3>
+                        <p>45 min de présentation + 15 min de questions et échanges</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">10h15</div>
+                    <div class="timeline-content">
+                        <h3>☕ Pause café</h3>
+                        <p>Networking et échanges informels</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="border-left-color: var(--bleu-institutionnel);">
+                    <div class="timeline-time">10h45</div>
+                    <div class="timeline-content">
+                        <h3>📊 Conférence 2 : IA Prédictive</h3>
+                        <p>45 min de présentation + 15 min de questions et échanges</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">11h45</div>
+                    <div class="timeline-content">
+                        <h3>🍹 Clôture et cocktail</h3>
+                        <p>Bilan de la matinée et cocktail de clôture</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: var(--spacing-lg);">
+                <a href="programme.html" class="btn btn-primary">Voir le programme complet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section class="section sponsors-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Organisateurs et Partenaires</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="sponsors-grid">
+                <div class="sponsor-card">
+                    <div class="sponsor-logo" style="font-size: 2rem; display: flex; align-items: center; justify-content: center; color: var(--bleu-academique);">
+                        🏛️
+                    </div>
+                    <h3 class="sponsor-name">Laboratoire LISIC</h3>
+                    <p style="font-size: 0.875rem; color: var(--gris-texte); margin-top: 0.5rem;">
+                        Laboratoire d'Informatique Signal et Image
+                    </p>
+                </div>
+                <div class="sponsor-card">
+                    <div class="sponsor-logo" style="font-size: 2rem; display: flex; align-items: center; justify-content: center; color: var(--bleu-academique);">
+                        🎓
+                    </div>
+                    <h3 class="sponsor-name">IUT du Littoral</h3>
+                    <p style="font-size: 0.875rem; color: var(--gris-texte); margin-top: 0.5rem;">
+                        Institut Universitaire de Technologie
+                    </p>
+                </div>
+                <div class="sponsor-card">
+                    <div class="sponsor-logo" style="font-size: 2rem; display: flex; align-items: center; justify-content: center; color: var(--bleu-academique);">
+                        🏫
+                    </div>
+                    <h3 class="sponsor-name">ULCO</h3>
+                    <p style="font-size: 0.875rem; color: var(--gris-texte); margin-top: 0.5rem;">
+                        Université du Littoral Côte d'Opale
+                    </p>
+                </div>
+                <div class="sponsor-card">
+                    <div class="sponsor-logo" style="font-size: 2rem; display: flex; align-items: center; justify-content: center; color: var(--bleu-academique);">
+                        🤝
+                    </div>
+                    <h3 class="sponsor-name">Association Prodif</h3>
+                    <p style="font-size: 0.875rem; color: var(--gris-texte); margin-top: 0.5rem;">
+                        Promotion de la Recherche en Informatique
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="section" style="background: var(--bleu-academique); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: var(--spacing-sm);">
+                Ne manquez pas cet événement !
+            </h2>
+            <p style="font-size: 1.125rem; margin-bottom: var(--spacing-md); opacity: 0.9;">
+                Places limitées à 100 participants - Inscription gratuite jusqu'au 2 mars 2026
+            </p>
+            <a href="inscription.html" class="btn btn-primary btn-lg" style="background: white; color: var(--bleu-academique); border-color: white;">
+                S'inscrire maintenant
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rencontres IA 2026</h3>
+                    <p>
+                        IUT du Littoral Côte d'Opale<br>
+                        Rue Ferdinand Buisson<br>
+                        62100 Calais, France
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="programme.html">Programme</a></li>
+                        <li><a href="conferenciers.html">Conférenciers</a></li>
+                        <li><a href="infos-pratiques.html">Infos pratiques</a></li>
+                        <li><a href="inscription.html">S'inscrire</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>
+                        Email: contact@rencontres-ia.fr<br>
+                        Tél: +33 (0)3 21 19 06 00<br>
+                        <a href="mentions-legales.html" style="text-decoration: underline; margin-top: 1rem; display: inline-block;">Mentions légales</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 IUT du Littoral Côte d'Opale - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/menu.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/accessibility.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informations pratiques - Conférence IA IUT Calais</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .infos-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+        
+        .infos-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-fast);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .info-card p,
+        .info-card li {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-card li::before {
+            content: "✓ ";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .map-section {
+            background: var(--light);
+            padding: 4rem 0;
+        }
+        
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gray);
+        }
+        
+        .contact-section {
+            background: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 1rem;
+        }
+        
+        .contact-item-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .contact-item p {
+            color: var(--gray);
+        }
+        
+        .contact-item a {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .faq-section {
+            background: var(--light);
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .faq-question {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre d'accessibilité -->
+    <div id="accessibility-bar" class="accessibility-bar hidden">
+        <div class="accessibility-content">
+            <h3>Outils d'accessibilité</h3>
+            <button onclick="adjustFontSize('increase')">🔍 Augmenter le texte</button>
+            <button onclick="adjustFontSize('decrease')">🔍 Diminuer le texte</button>
+            <button onclick="toggleGrayscale()">⬛ Niveaux de gris</button>
+            <button onclick="toggleHighContrast()">◐ Haut contraste</button>
+            <button onclick="toggleNegativeContrast()">👁 Contraste négatif</button>
+            <button onclick="toggleLightBackground()">💡 Arrière-plan clair</button>
+            <button onclick="toggleUnderlineLinks()">🔗 Liens soulignés</button>
+            <button onclick="toggleReadableFont()">A Police lisible</button>
+            <button onclick="resetAccessibility()">↺ Réinitialiser</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="images/logo-iut.png" alt="IUT Calais" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%234a90e2%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2216%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EIUT%3C/text%3E%3C/svg%3E'">
+                        <div class="logo-text">
+                            <span class="logo-title">IUT CALAIS</span>
+                            <span class="logo-subtitle">Informatique</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="header-actions">
+                    <button id="accessibility-btn" class="btn-icon" onclick="toggleAccessibility()" title="Accessibilité">♿</button>
+                    <button id="account-btn" class="btn-icon" onclick="toggleAccountMenu()" title="Mon compte">👤</button>
+                    <button id="menu-btn" class="btn-hamburger" onclick="toggleMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav id="main-menu" class="main-menu">
+            <div class="menu-content">
+                <div id="auth-section"></div>
+                <ul class="menu-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="programme.html">Programme</a></li>
+                    <li><a href="intervenants.html">Intervenants</a></li>
+                    <li><a href="infos-pratiques.html">Informations pratiques</a></li>
+                    <li id="dashboard-link" style="display: none;"><a href="dashboard.html">Dashboard Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="infos-hero">
+        <div class="container">
+            <h1 class="gradient-text">Informations pratiques</h1>
+            <p style="font-size: 1.25rem; opacity: 0.9;">Tout ce que vous devez savoir pour votre visite</p>
+        </div>
+    </section>
+
+    <!-- Informations générales -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Informations essentielles</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">📅</div>
+                    <h3>Dates</h3>
+                    <p><strong>Jeudi 12 mars 2026</strong></p>
+                    <p>1 Matinée</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Lieu</h3>
+                    <p><strong>IUT du Littoral Côte d'Opale</strong></p>
+                    <p>Campus de Calais<br>
+                    Rue Ferdinand Buisson<br>
+                    62100 Calais, France</p>
+                    <p style="margin-top: 1rem;">
+                        <a href="#map" style="color: var(--primary-color); font-weight: 600;">
+                            Voir sur la carte →
+                        </a>
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <h3>Horaires</h3>
+                    <ul>
+                        <li>Accueil : 8h30</li>
+                        <li>Mot d'ouverture : 9h00</li>
+                        <li>Conférence 1 : 9h15</li>
+                        <li>Pause : 10h15</li>
+                        <li>Conférence 2 : 10h45</li>
+                        <li>Clôture et cocktail : 11h45</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🎟️</div>
+                    <h3>Inscription</h3>
+                    <p><strong>Gratuit mais obligatoire</strong></p>
+                    <p>Places limitées à 100 participants</p>
+                    <ul>
+                        <li>Inscription en ligne</li>
+                        <li>Se munir du mail de confirmation</li>
+                        <li>Accès à toutes les sessions</li>
+                    </ul>
+                    <a href="inscription.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">
+                        S'inscrire
+                    </a>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🍽️</div>
+                    <h3>Restauration</h3>
+                    <p>Sur place et à proximité :</p>
+                    <ul>
+                        <li>Restaurant universitaire</li>
+                        <li>Cafétéria IUT</li>
+                        <li>Restaurants à 5 min à pied</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-color);">
+                    Déjeuners non inclus
+                    </p>
+                </div>
+                <div class="info-card">
+                <div class="info-icon">🚗</div>
+                <h3>Accès & Parking</h3>
+                <p><strong>Comment venir :</strong></p>
+                <ul>
+                    <li>Gare de Calais-Ville : 10 min</li>
+                    <li>Autoroute A16 : sortie 45</li>
+                    <li>Bus ligne 3 : arrêt IUT</li>
+                    <li>Parking gratuit sur place</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Carte -->
+<section class="map-section" id="map">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Comment nous trouver</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div class="map-container">
+            <div class="map-placeholder">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1881.9789136098761!2d1.8819590945613058!3d50.95059954967462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47dc4086a1904405%3A0x7e0ccba33a6e4940!2sIUT%20du%20Littoral%20C%C3%B4te%20d&#39;Opale!5e1!3m2!1sfr!2sfr!4v1764606162462!5m2!1sfr!2sfr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="color: var(--gray); margin-bottom: 1rem;">
+                IUT du Littoral Côte d'Opale - Campus de Calais<br>
+                Rue Ferdinand Buisson, 62100 Calais
+            </p>
+            <a href="https://www.google.com/maps" target="_blank" class="btn btn-primary">
+                Ouvrir dans Google Maps
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Nous contacter</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-item-icon">📧</div>
+                <h4>Email</h4>
+                <p><a href="mailto:contact@conference-ia.fr">contact@conference-ia.fr</a></p>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-item-icon">📞</div>
+                <h4>Téléphone</h4>
+                <p><a href="tel:+33321190600">+33 03 21 19 06 00</a></p>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-item-icon">💬</div>
+                <h4>Réseaux sociaux</h4>
+                <p>@ConferenceIA_Calais</p>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-item-icon">🏢</div>
+                <h4>Secrétariat</h4>
+                <p>Lun-Ven : 9h-17h<br>Bâtiment A, Bureau 201</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Questions fréquentes</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="faq-item">
+                <div class="faq-question">
+                    ❓ L'inscription est-elle vraiment gratuite ?
+                </div>
+                <div class="faq-answer">
+                    Oui, la participation à la conférence est entièrement gratuite. Cependant, les places sont limitées et l'inscription en ligne est obligatoire.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ❓ Puis-je assister à certaines sessions seulement ?
+                </div>
+                <div class="faq-answer">
+                    Oui, vous pouvez choisir les sessions qui vous intéressent lors de votre inscription. Vous n'êtes pas obligé d'assister aux 4 jours complets.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ❓ Y a-t-il des hébergements à proximité ?
+                </div>
+                <div class="faq-answer">
+                    Oui, plusieurs hôtels se trouvent à moins de 15 minutes de l'IUT. Nous pouvons vous fournir une liste d'hébergements partenaires sur demande.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ❓ Dois-je apporter mon ordinateur ?
+                </div>
+                <div class="faq-answer">
+                    Pour les ateliers pratiques uniquement. Les conférences ne nécessitent pas d'ordinateur. Si vous participez aux workshops, prévoyez un laptop avec Python installé.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ❓ Y aura-t-il un certificat de participation ?
+                </div>
+                <div class="faq-answer">
+                    Oui, une attestation de participation sera délivrée à tous les participants à l'issue de la conférence.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Conférence IA 2025</h3>
+                <p>IUT du Littoral Côte d'Opale<br>Calais - France</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="programme.html">Programme</a></li>
+                    <li><a href="intervenants.html">Intervenants</a></li>
+                    <li><a href="infos-pratiques.html">Infos pratiques</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: contact@conference-ia.fr<br>Tél: +33 (0)3 21 19 06 00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 IUT Calais - Tous droits réservés</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/menu.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/accessibility.js"></script>
+</body>
+</html>
